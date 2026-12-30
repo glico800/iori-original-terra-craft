@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>オリジナルテラクラフト</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1f6458">
+  <meta name="description" content="テラリウムを好きなように作って、人にあげて、置き場をどんどん増やすゲームです。">
+
+  <!-- SNSでシェアしたときのカード -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="いおりゲームズ">
+  <meta property="og:title" content="オリジナルテラクラフト">
+  <meta property="og:description" content="テラリウムを好きなように作って、人にあげて、置き場をどんどん増やすゲームです。">
+  <meta property="og:url" content="https://glico800.github.io/iori-original-terra-craft/">
+  <meta property="og:image" content="https://glico800.github.io/iori-original-terra-craft/ogp.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <!-- 絵は ぜんぶ この canvas に かく。上に ボタンなどを かさねる -->
+  <canvas id="cv" role="img" aria-label="テラリウムの置き場"></canvas>
+
+  <!-- さいしょの 画面 -->
+  <section id="title"><h1><span>オリジナル</span><span>テラクラフト</span></h1><button id="go" class="big" type="button">はじめる</button></section>
+
+  <!-- お金と 置き場の 数。置き場、お客さん、部屋で 見える -->
+  <div id="hud" hidden><b id="yen"></b><b id="cnt"></b></div>
+
+  <!-- 置き場 -->
+  <section id="shelf" hidden><button id="toShop" class="chip" type="button">置き場を増やす</button></section>
+  <!-- お客さん -->
+  <section id="guest" hidden><p id="gAsk" class="ask"></p><div id="wish0" class="wish"></div><div id="wish1" class="wish"></div><button id="gBack" class="chip" type="button">やめる</button></section>
+  <!-- 部屋 -->
+  <section id="room" hidden><button id="night" class="chip" type="button">夜にする</button></section>
+
+  <nav id="nav" hidden><button class="chip" type="button" data-go="shelf">置き場</button><button class="chip" type="button" data-go="guest">お客さん</button><button class="chip" type="button" data-go="room">部屋</button><button id="make" class="big" type="button">作る！</button></nav>
+
+  <!-- 作っている ところ -->
+  <section id="craft" hidden>
+    <header><button id="quit" class="chip" type="button" aria-label="やめる">×</button><button id="undo" class="chip" type="button">戻す</button><button id="fin" class="chip" type="button">できた！</button></header>
+    <div id="want"></div>
+    <footer>
+      <div id="tools"></div><div id="iro"></div>
+      <div id="tabs1" class="tabs"><button class="chip" type="button" data-t="pot">入れもの</button><button class="chip" type="button" data-t="sky">空</button><button class="chip" type="button" data-t="gnd">地面</button><button class="chip" type="button" data-t="pen">道・ペン</button></div>
+      <div id="tabs2" class="tabs"><button class="chip" type="button" data-t="wafu">和風</button><button class="chip" type="button" data-t="mori">森</button><button class="chip" type="button" data-t="umi">海</button><button class="chip" type="button" data-t="yuki">雪山</button><button class="chip" type="button" data-t="machi">町</button><button class="chip" type="button" data-t="iroiro">ほか</button></div>
+      <div id="tray"></div>
+    </footer>
+  </section>
+
+  <!-- 1つを 大きく 見る。できた ときも ここ -->
+  <section id="look" hidden><h2><small id="lookSmall">できた！</small><span id="lookName"></span></h2>
+    <div id="acts"><button id="aGive" class="big" type="button">人にあげる</button><button id="aRoom" class="big" type="button">部屋に飾る</button><button id="aPut" class="big" type="button">置き場に置く</button><button id="aEdit" class="chip" type="button">直す</button><button id="aBack" class="chip" type="button">戻る</button></div></section>
+
+  <!-- 置き場を 買う -->
+  <section id="shop" class="sheet" hidden><header><h2>置き場を増やす</h2><b id="shopYen"></b></header><div id="shopBox"></div><button id="shopBack" class="big" type="button">戻る</button></section>
+
+  <div id="toast" role="status" hidden></div>
+  <button id="mute" class="chip" type="button" aria-pressed="false" aria-label="音を消す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z" fill="currentColor"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+</main>
+<script src="e.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
